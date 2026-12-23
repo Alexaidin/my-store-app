@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#292a2b">
+<title>Мой магазин</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f2ec;color:#292a2b;font-family:Arial,sans-serif}
+header{background:#292a2b;color:white;padding:25px 20px 27px;border-radius:0 0 24px 24px}
+header small{color:#d5c7b1;letter-spacing:2px}
+h1{font-size:27px;margin:12px 0 5px}
+header p{color:#c9c4bb;font-size:13px;margin:5px 0}
+main{padding:18px;max-width:760px;margin:auto}
+h2{font-size:19px;margin:22px 0 14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:white;border-radius:17px;padding:16px;box-shadow:0 3px 15px #00000008}
+.card span{font-size:12px;color:#777}
+.card strong{display:block;font-size:22px;margin-top:12px}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.item{background:white;border:1px solid #eae5dc;border-radius:16px;padding:16px;text-decoration:none;color:#292a2b;min-height:105px;cursor:pointer}
+.item b{display:block;margin:10px 0 5px;font-size:14px}
+.item small{color:#858078;font-size:11px}
+.icon{font-size:23px}
+.note{font-size:11px;color:#888;text-align:center;margin:25px 0}
+button{border:0;cursor:pointer;font-size:13px}
+.back{background:#e8e0d4;color:#292a2b;border-radius:12px;padding:11px 15px;margin-bottom:12px}
+.search{width:100%;padding:14px 15px;border:1px solid #e4ddd2;border-radius:13px;background:white;font-size:15px;margin:5px 0 13px}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:3px 0 12px}
+.filter{white-space:nowrap;background:white;border:1px solid #e4ddd2;color:#555;border-radius:20px;padding:9px 13px}
+.filter.active{background:#292a2b;color:white;border-color:#292a2b}
+.products{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.product{background:white;border-radius:16px;overflow:hidden;border:1px solid #eee8df}
+.photo{height:155px;background:#e9e3da;display:flex;align-items:center;justify-content:center;font-size:55px}
+.info{padding:12px}
+.info small{color:#8b8175;font-size:11px}
+.info b{display:block;font-size:14px;margin:7px 0}
+.price{font-weight:bold;font-size:17px}
+.stock{font-size:11px;color:#777;margin-top:7px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+<small>МУЖСКАЯ ОДЕЖДА</small>
+<h1>Мой магазин</h1>
+<p>Добро пожаловать! Управление магазином</p>
+</header>
+
+<main>
+<section id="home">
+<h2>Сегодня в магазине</h2>
+<div class="grid">
+<div class="card"><span>Выручка</span><strong>18 500 ₽</strong></div>
+<div class="card"><span>Продажи</span><strong>7 чеков</strong></div>
+<div class="card"><span>Товаров на складе</span><strong>248</strong></div>
+<div class="card"><span>Нужно пополнить</span><strong>6 моделей</strong></div>
+</div>
+<h2>Разделы приложения</h2>
+<div class="menu">
+<div class="item" onclick="showCatalog()"><div class="icon">▦</div><b>Каталог товаров</b><small>Модели, цвета, размеры</small></div>
+<div class="item"><div class="icon">＋</div><b>Добавить товар</b><small>Фото и заполнение</small></div>
+<div class="item"><div class="icon">▤</div><b>Поступления и склад</b><small>Учёт остатков</small></div>
+<div class="item"><div class="icon">₽</div><b>Продажи и касса</b><small>Оформление чеков</small></div>
+<div class="item"><div class="icon">◷</div><b>Смены и зарплата</b><small>Учёт сотрудников</small></div>
+<div class="item"><div class="icon">♙</div><b>Сотрудники</b><small>Доступ и права</small></div>
+<div class="item"><div class="icon">▣</div><b>Клиенты</b><small>История покупок</small></div>
+<div class="item"><div class="icon">▥</div><b>Аналитика</b><small>Отчёты магазина</small></div>
+<div class="item"><div class="icon">✉</div><b>Чат и поручения</b><small>Работа команды</small></div>
+</div>
+<p class="note">Демонстрационная версия · Все показатели условные</p>
+</section>
+
+<section id="catalog" class="hidden">
+<button class="back" onclick="showHome()">← На главную</button>
+<h2>Каталог товаров</h2>
+<input class="search" id="search" placeholder="Поиск по названию или артикулу..." oninput="filterProducts()">
+<div class="filters">
+<button class="filter active" onclick="chooseCategory('Все',this)">Все</button>
+<button class="filter" onclick="chooseCategory('Футболки',this)">Футболки</button>
+<button class="filter" onclick="chooseCategory('Свитера',this)">Свитера</button>
+<button class="filter" onclick="chooseCategory('Трикотаж',this)">Трикотаж</button>
+<button class="filter" onclick="chooseCategory('Спортивные костюмы',this)">Спортивные костюмы</button>
+</div>
+<div class="products" id="products"></div>
+<p class="note">Демонстрационные товары · Цены и остатки условные</p>
+</section>
+</main>
+
+<script>
+const goods=[
+{name:'Футболка базовая',art:'F-001',cat:'Футболки',price:2490,stock:12,emoji:'👕'},
+{name:'Свитер классический',art:'S-002',cat:'Свитера',price:4990,stock:8,emoji:'🧥'},
+{name:'Спортивный костюм',art:'K-003',cat:'Спортивные костюмы',price:7990,stock:5,emoji:'🥋'},
+{name:'Джемпер мужской',art:'T-004',cat:'Трикотаж',price:3990,stock:9,emoji:'👔'},
+{name:'Футболка поло',art:'F-005',cat:'Футболки',price:3290,stock:7,emoji:'👕'},
+{name:'Свитер фактурный',art:'S-006',cat:'Свитера',price:5490,stock:4,emoji:'🧶'}
+];
+let category='Все';
+function showCatalog(){
+document.getElementById('home').classList.add('hidden');
+document.getElementById('catalog').classList.remove('hidden');
+filterProducts();
+window.scrollTo(0,0);
+}
+function showHome(){
+document.getElementById('catalog').classList.add('hidden');
+document.getElementById('home').classList.remove('hidden');
+window.scrollTo(0,0);
+}
+function chooseCategory(cat,btn){
+category=cat;
+document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));
+btn.classList.add('active');
+filterProducts();
+}
+function filterProducts(){
+let q=document.getElementById('search').value.toLowerCase();
+let list=goods.filter(g=>(category==='Все'||g.cat===category)&&(g.name.toLowerCase().includes(q)||g.art.toLowerCase().includes(q)));
+document.getElementById('products').innerHTML=list.map(g=>`
+<div class="product">
+<div class="photo">${g.emoji}</div>
+<div class="info">
+<small>Артикул: ${g.art}</small>
+<b>${g.name}</b>
+<div class="price">${g.price.toLocaleString('ru-RU')} ₽</div>
+<div class="stock">Остаток: ${g.stock} шт.</div>
+</div>
+</div>`).join('')||'<p>Товары не найдены</p>';
+}
+</script>
+</body>
+</html>
