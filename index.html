@@ -2,13 +2,13 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Мой магазин</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f5f2ed;color:#292b2d;font-family:Arial,sans-serif}
 header{background:#292b2d;color:white;padding:22px 18px}
-header h1{margin:0;font-size:25px;font-weight:600}
+header h1{margin:0;font-size:25px}
 header p{margin:7px 0 0;color:#d4c6b2;font-size:13px}
 main{padding:18px;max-width:760px;margin:auto}
 h2{font-size:20px;margin:10px 0 16px}
@@ -22,12 +22,16 @@ h2{font-size:20px;margin:10px 0 16px}
 .icon{font-size:25px;margin-bottom:12px;color:#a17d52}
 .item b{font-size:15px}
 .products{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.product .photo{height:100px;background:#eee9e1;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:42px;margin-bottom:12px}
+.product{padding:12px;min-width:0}
+.photo{height:125px;background:#eee9e1;border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:42px;margin-bottom:12px}
+.photo img{width:100%;height:100%;object-fit:cover}
 .price{font-weight:bold;font-size:18px;margin-top:9px}
-nav{display:flex;gap:10px;margin:18px 0;flex-wrap:wrap}
-nav button{border:0;background:#e6dfd5;padding:11px 15px;border-radius:20px;color:#292b2d}
+nav{display:flex;gap:8px;margin:18px 0;flex-wrap:wrap}
+nav button,.back{border:0;background:#e6dfd5;padding:11px 14px;border-radius:20px;color:#292b2d}
 nav button.active{background:#292b2d;color:white}
 input{width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;font-size:15px;margin-bottom:12px}
+.back{margin-bottom:15px}
+.empty{grid-column:1/-1;color:#777;background:white;padding:20px;border-radius:12px;text-align:center}
 </style>
 </head>
 <body>
@@ -42,7 +46,7 @@ input{width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;font-size
 <div class="stats">
 <div class="stat"><small>Выручка сегодня</small><strong>18 500 ₽</strong></div>
 <div class="stat"><small>Количество чеков</small><strong>7</strong></div>
-<div class="stat"><small>Товаров на складе</small><strong>248</strong></div>
+<div class="stat"><small>Товаров на складе</small><strong id="totalStock">248</strong></div>
 <div class="stat"><small>Моделей к пополнению</small><strong>6</strong></div>
 </div>
 
@@ -51,60 +55,140 @@ input{width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;font-size
 <div class="grid">
 <a class="item" href="#" onclick="showCatalog();return false"><div class="icon">▦</div><b>Каталог товаров</b><small>Все модели и остатки</small></a>
 <a class="item" href="add.html"><div class="icon">＋</div><b>Добавить товар</b><small>Фото и заполнение</small></a>
-<a class="item" href="#" onclick="alert('Раздел будет подключён следующим этапом');return false"><div class="icon">▤</div><b>Поступления</b><small>Приёмка и склад</small></a>
-<a class="item" href="#" onclick="alert('Раздел будет подключён следующим этапом');return false"><div class="icon">₽</div><b>Продажи и касса</b><small>Оформление продаж</small></a>
-<a class="item" href="#" onclick="alert('Раздел будет подключён следующим этапом');return false"><div class="icon">◷</div><b>Смены и зарплата</b><small>Учёт работы продавцов</small></a>
-<a class="item" href="#" onclick="alert('Раздел будет подключён следующим этапом');return false"><div class="icon">♙</div><b>Сотрудники</b><small>Права и доступ</small></a>
-<a class="item" href="#" onclick="alert('Раздел будет подключён следующим этапом');return false"><div class="icon">▣</div><b>Внутренний чат</b><small>Общение и поручения</small></a>
-<a class="item" href="#" onclick="alert('Раздел будет подключён следующим этапом');return false"><div class="icon">▥</div><b>Аналитика</b><small>Отчёты и показатели</small></a>
-<a class="item" href="#" onclick="alert('Раздел будет подключён следующим этапом');return false"><div class="icon">♡</div><b>Клиенты</b><small>Покупатели и предпочтения</small></a>
+<a class="item" href="#" onclick="comingSoon()"><div class="icon">▤</div><b>Поступления</b><small>Приёмка и склад</small></a>
+<a class="item" href="#" onclick="comingSoon()"><div class="icon">₽</div><b>Продажи и касса</b><small>Оформление продаж</small></a>
+<a class="item" href="#" onclick="comingSoon()"><div class="icon">◷</div><b>Смены и зарплата</b><small>Учёт работы продавцов</small></a>
+<a class="item" href="#" onclick="comingSoon()"><div class="icon">♙</div><b>Сотрудники</b><small>Права и доступ</small></a>
+<a class="item" href="#" onclick="comingSoon()"><div class="icon">▣</div><b>Внутренний чат</b><small>Общение и поручения</small></a>
+<a class="item" href="#" onclick="comingSoon()"><div class="icon">▥</div><b>Аналитика</b><small>Отчёты и показатели</small></a>
+<a class="item" href="#" onclick="comingSoon()"><div class="icon">♡</div><b>Клиенты</b><small>Покупатели и предпочтения</small></a>
 </div>
 </div>
 </section>
 
 <section id="catalog" style="display:none">
 <h2>Каталог товаров</h2>
-<button onclick="showHome()">← На главную</button>
+<button class="back" onclick="showHome()">← На главную</button>
 <nav>
 <button class="active" onclick="filterProducts('Все',this)">Все</button>
 <button onclick="filterProducts('Трикотаж',this)">Трикотаж</button>
 <button onclick="filterProducts('Футболки',this)">Футболки</button>
-<button onclick="filterProducts('Спорт',this)">Спорт</button>
+<button onclick="filterProducts('Спортивные костюмы',this)">Спорт</button>
+<button onclick="filterProducts('Другое',this)">Другое</button>
 </nav>
-<input id="search" placeholder="Поиск по названию или артикулу" oninput="searchProducts()">
-<div class="products" id="products">
-<div class="product" data-category="Трикотаж"><div class="photo">🧥</div><b>Свитер классический</b><small>Артикул: TR-001</small><div class="price">3 900 ₽</div><small>Остаток: 12 шт.</small></div>
-<div class="product" data-category="Спорт"><div class="photo">👕</div><b>Спортивный костюм</b><small>Артикул: SP-002</small><div class="price">5 900 ₽</div><small>Остаток: 8 шт.</small></div>
-<div class="product" data-category="Футболки"><div class="photo">👕</div><b>Футболка базовая</b><small>Артикул: FT-003</small><div class="price">1 500 ₽</div><small>Остаток: 25 шт.</small></div>
-<div class="product" data-category="Трикотаж"><div class="photo">🧶</div><b>Кардиган мужской</b><small>Артикул: TR-004</small><div class="price">4 500 ₽</div><small>Остаток: 7 шт.</small></div>
-<div class="product" data-category="Спорт"><div class="photo">👖</div><b>Спортивные брюки</b><small>Артикул: SP-005</small><div class="price">2 900 ₽</div><small>Остаток: 14 шт.</small></div>
-<div class="product" data-category="Футболки"><div class="photo">👔</div><b>Футболка поло</b><small>Артикул: FT-006</small><div class="price">2 200 ₽</div><small>Остаток: 10 шт.</small></div>
-</div>
+<input id="search" placeholder="Поиск по названию или артикулу" oninput="renderProducts()">
+<div class="products" id="products"></div>
 </section>
 </main>
 
 <script>
+const demoProducts=[
+{name:'Свитер классический',article:'TR-001',category:'Трикотаж',price:3900,stock:12,emoji:'🧥'},
+{name:'Спортивный костюм',article:'SP-002',category:'Спортивные костюмы',price:5900,stock:8,emoji:'👕'},
+{name:'Футболка базовая',article:'FT-003',category:'Футболки',price:1500,stock:25,emoji:'👕'},
+{name:'Кардиган мужской',article:'TR-004',category:'Трикотаж',price:4500,stock:7,emoji:'🧶'},
+{name:'Спортивные брюки',article:'SP-005',category:'Спортивные костюмы',price:2900,stock:14,emoji:'👖'},
+{name:'Футболка поло',article:'FT-006',category:'Футболки',price:2200,stock:10,emoji:'👔'}
+];
+
+let currentCategory='Все';
+
+function getSavedProducts(){
+try{
+return JSON.parse(localStorage.getItem('myStoreProducts')||'[]');
+}catch(e){
+return [];
+}
+}
+
+function getAllProducts(){
+return [...demoProducts,...getSavedProducts()];
+}
+
 function showCatalog(){
 document.getElementById('home').style.display='none';
 document.getElementById('catalog').style.display='block';
+renderProducts();
 }
+
 function showHome(){
 document.getElementById('catalog').style.display='none';
 document.getElementById('home').style.display='block';
 }
+
+function comingSoon(){
+alert('Этот раздел будет подключён следующим этапом.');
+}
+
 function filterProducts(category,button){
+currentCategory=category;
 document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
 button.classList.add('active');
-document.querySelectorAll('.product').forEach(p=>{
-p.style.display=category==='Все'||p.dataset.category===category?'block':'none';
+renderProducts();
+}
+
+function renderProducts(){
+const container=document.getElementById('products');
+const query=document.getElementById('search').value.toLowerCase();
+const all=getAllProducts();
+
+const filtered=all.filter(p=>{
+const matchesCategory=currentCategory==='Все'||p.category===currentCategory;
+const matchesSearch=(p.name+' '+(p.article||'')).toLowerCase().includes(query);
+return matchesCategory&&matchesSearch;
+});
+
+container.innerHTML='';
+
+if(filtered.length===0){
+container.innerHTML='<div class="empty">Товары не найдены.</div>';
+return;
+}
+
+filtered.forEach(p=>{
+const stock=p.stock!==undefined?p.stock:Object.values(p.sizes||{}).reduce((a,b)=>a+(Number(b)||0),0);
+const card=document.createElement('div');
+card.className='product';
+
+const photo=document.createElement('div');
+photo.className='photo';
+
+if(p.photos&&p.photos.length){
+const img=document.createElement('img');
+img.src=p.photos[0];
+photo.appendChild(img);
+}else{
+photo.textContent=p.emoji||'👕';
+}
+
+const title=document.createElement('b');
+title.textContent=p.name;
+
+const article=document.createElement('small');
+article.textContent='Артикул: '+(p.article||'—');
+
+const price=document.createElement('div');
+price.className='price';
+price.textContent=Number(p.price).toLocaleString('ru-RU')+' ₽';
+
+const amount=document.createElement('small');
+amount.textContent='Остаток: '+stock+' шт.';
+
+card.append(photo,title,article,price,amount);
+container.appendChild(card);
 });
 }
-function searchProducts(){
-let q=document.getElementById('search').value.toLowerCase();
-document.querySelectorAll('.product').forEach(p=>{
-p.style.display=p.innerText.toLowerCase().includes(q)?'block':'none';
-});
+
+function updateStock(){
+const saved=getSavedProducts();
+const savedCount=saved.reduce((sum,p)=>{
+return sum+Object.values(p.sizes||{}).reduce((a,b)=>a+(Number(b)||0),0);
+},0);
+const demoCount=demoProducts.reduce((sum,p)=>sum+p.stock,0);
+document.getElementById('totalStock').textContent=demoCount+savedCount;
 }
+
+updateStock();
 </script>
 </body>
 </html>
