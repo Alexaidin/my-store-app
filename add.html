@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#292a2b">
+<title>Добавить товар — Мой магазин</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f2ec;color:#292a2b;font-family:Arial,sans-serif}
+header{background:#292a2b;color:white;padding:23px 20px;border-radius:0 0 22px 22px}
+header small{color:#d5c7b1;letter-spacing:2px}
+h1{font-size:24px;margin:12px 0 5px}
+header p{font-size:13px;color:#c9c4bb;margin:5px 0}
+main{max-width:650px;margin:auto;padding:18px}
+.back{display:inline-block;background:#e8e0d4;color:#292a2b;text-decoration:none;padding:11px 15px;border-radius:12px;font-size:13px;margin-bottom:15px}
+h2{font-size:17px;margin:22px 0 12px}
+.panel{background:white;border-radius:17px;padding:17px;margin-bottom:14px}
+label{display:block;font-size:12px;color:#716b63;margin:13px 0 7px}
+input,select{width:100%;padding:13px;border:1px solid #e6e0d7;border-radius:11px;background:#fff;font-size:15px;color:#292a2b}
+input[type=file]{font-size:12px;padding:10px}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.photos img{width:100%;height:105px;object-fit:cover;border-radius:10px}
+.hint{font-size:11px;color:#888;line-height:1.5}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:12px}
+.size{background:#f5f2ec;padding:12px 4px;border-radius:10px;text-align:center;font-size:12px}
+.size input{width:100%;padding:8px 3px;text-align:center;margin-top:6px}
+button{border:0;border-radius:12px;padding:14px;font-size:14px;cursor:pointer}
+.save{width:100%;background:#292a2b;color:white;margin-top:12px}
+.preview{background:#f5f2ec;border-radius:13px;padding:14px;margin-top:12px}
+.preview b{display:block;margin-bottom:7px}
+.status{font-size:13px;color:#477451;margin-top:12px}
+</style>
+</head>
+<body>
+<header>
+<small>МУЖСКАЯ ОДЕЖДА</small>
+<h1>Добавить товар</h1>
+<p>Новая модель в каталоге магазина</p>
+</header>
+
+<main>
+<a class="back" href="index.html">← На главную</a>
+
+<div class="panel">
+<h2>01. Фотографии товара</h2>
+<p class="hint">Сделайте несколько снимков: спереди, сзади и крупным планом.</p>
+
+<label>Сфотографировать товар</label>
+<input id="camera" type="file" accept="image/*" capture="environment" onchange="showPhotos(this)">
+
+<label>Или выбрать из галереи</label>
+<input id="gallery" type="file" accept="image/*" multiple onchange="showPhotos(this)">
+
+<div class="photos" id="photos"></div>
+<p class="hint" id="photoCount">Фотографии пока не добавлены.</p>
+</div>
+
+<div class="panel">
+<h2>02. Описание модели</h2>
+
+<label>Название товара *</label>
+<input id="name" placeholder="Например, Свитер мужской">
+
+<label>Категория *</label>
+<select id="category">
+<option value="">Выберите категорию</option>
+<option>Футболки</option>
+<option>Свитера</option>
+<option>Трикотаж</option>
+<option>Спортивные костюмы</option>
+<option>Джемперы</option>
+<option>Брюки</option>
+<option>Другое</option>
+</select>
+
+<label>Бренд</label>
+<input id="brand" placeholder="Название бренда">
+
+<label>Артикул</label>
+<input id="article" placeholder="Например, SW-001">
+
+<div class="two">
+<div>
+<label>Розничная цена, ₽ *</label>
+<input id="price" type="number" min="0" placeholder="0">
+</div>
+<div>
+<label>Закупочная цена, ₽</label>
+<input id="purchase" type="number" min="0" placeholder="Только Анна">
+</div>
+</div>
+</div>
+
+<div class="panel">
+<h2>03. Цвета и размеры</h2>
+
+<label>Цвет товара</label>
+<input id="color" placeholder="Например, чёрный">
+
+<label>Доступные размеры</label>
+<div class="sizes">
+<div class="size">S<input type="number" min="0" value="0" id="s"></div>
+<div class="size">M<input type="number" min="0" value="0" id="m"></div>
+<div class="size">L<input type="number" min="0" value="0" id="l"></div>
+<div class="size">XL<input type="number" min="0" value="0" id="xl"></div>
+<div class="size">XXL<input type="number" min="0" value="0" id="xxl"></div>
+<div class="size">3XL<input type="number" min="0" value="0" id="xxxl"></div>
+</div>
+<p class="hint">Количество указывается отдельно для каждого размера.</p>
+</div>
+
+<div class="panel">
+<h2>04. Предварительный просмотр</h2>
+<div class="preview" id="preview">
+<b>Новая модель</b>
+<span class="hint">Заполните описание товара.</span>
+</div>
+<button class="save" onclick="saveProduct()">Сохранить товар</button>
+<p class="hint">Демонстрационный режим. Постоянное сохранение и передача данных между телефонами будут подключены на следующем этапе.</p>
+<div class="status" id="status"></div>
+</div>
+</main>
+
+<script>
+let photoFiles=[];
+function showPhotos(input){
+const files=Array.from(input.files);
+if(input.id==='gallery') photoFiles=files;
+else photoFiles=[...photoFiles,...files];
+const area=document.getElementById('photos');
+area.innerHTML='';
+photoFiles.forEach(file=>{
+const img=document.createElement('img');
+img.src=URL.createObjectURL(file);
+area.appendChild(img);
+});
+document.getElementById('photoCount').textContent=
+'Выбрано фотографий: '+photoFiles.length;
+}
+function saveProduct(){
+const name=document.getElementById('name').value.trim();
+const category=document.getElementById('category').value;
+const price=document.getElementById('price').value;
+if(!name||!category||!price){
+document.getElementById('status').textContent='Заполните название, категорию и розничную цену.';
+return;
+}
+const sizes=['s','m','l','xl','xxl','xxxl'];
+let total=0;
+sizes.forEach(id=>total+=Number(document.getElementById(id).value)||0);
+document.getElementById('preview').innerHTML=
+'<b>'+name+'</b>'+
+'<span class="hint">'+category+' · '+(document.getElementById('brand').value||'Бренд не указан')+'</span><br>'+
+'<b>'+Number(price).toLocaleString('ru-RU')+' ₽</b>'+
+'<span class="hint">Артикул: '+(document.getElementById('article').value||'Не указан')+
+'<br>Цвет: '+(document.getElementById('color').value||'Не указан')+
+'<br>Всего единиц: '+total+'</span>';
+document.getElementById('status').textContent=
+'Карточка сформирована для предварительного просмотра. Постоянное сохранение пока не подключено.';
+}
+</script>
+</body>
+</html>
