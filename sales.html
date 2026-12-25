@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мой магазин — Продажи</title>
+<style>
+:root{--bg:#f4f1eb;--paper:#fffdfa;--ink:#282824;--muted:#858178;--line:#e7e1d7;--dark:#34342f;--sand:#d8c6a8;--green:#466b53;--red:#a64e43}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Arial,sans-serif}
+header{background:var(--dark);color:#fff;padding:19px 17px 17px;position:sticky;top:0;z-index:5}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:19px;font-weight:700;letter-spacing:.2px}.sub{color:#d5d0c7;font-size:12px;margin-top:3px}
+main{max-width:760px;margin:auto;padding:16px 14px 90px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:15px;margin-bottom:14px;box-shadow:0 3px 14px #342f2608}
+h2{font-size:17px;margin:0 0 12px}.muted{color:var(--muted);font-size:13px}
+input,select,button{font:inherit}input[type=search],input[type=number],select{width:100%;border:1px solid var(--line);border-radius:11px;background:#fff;padding:12px;color:var(--ink);min-height:44px}
+.search{margin-bottom:12px}.product{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}.product:last-child{border-bottom:0;padding-bottom:0}.thumb{width:66px;height:66px;object-fit:cover;border-radius:11px;background:#eee8df;flex-shrink:0}.pinfo{flex:1;min-width:0}.pname{font-weight:700}.price{font-weight:700;margin-top:3px}.small{font-size:12px;color:var(--muted);margin-top:3px}.add{border:0;background:var(--dark);color:#fff;border-radius:10px;padding:10px 13px;font-weight:700}
+.cartrow{display:grid;grid-template-columns:1fr 72px 35px;gap:8px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}.cartrow:last-child{border-bottom:0}.carttitle{font-weight:700}.cartmeta{font-size:12px;color:var(--muted)}.qty{padding:8px!important;min-height:38px!important;text-align:center}.remove{border:0;background:#f3e8e4;color:var(--red);border-radius:9px;height:35px;font-size:18px}
+.total{display:flex;justify-content:space-between;align-items:center;padding-top:12px;font-weight:700}.amount{font-size:24px}.paygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.pay{border:1px solid var(--line);border-radius:11px;padding:11px 5px;background:#fff;color:var(--ink);font-weight:600}.pay.active{background:#e9e1d4;border-color:#b9a98e}
+.primary{width:100%;border:0;border-radius:12px;background:var(--green);color:white;padding:15px;font-weight:700;font-size:16px}.primary:disabled{opacity:.45}.notice{padding:10px 12px;border-radius:10px;background:#f1eee8;color:#625d53;font-size:12px;margin-top:10px}
+.empty{text-align:center;padding:22px 10px;color:var(--muted)}.filters{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+.hidden{display:none!important}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#292923;color:#fff;padding:12px 17px;border-radius:12px;z-index:10;max-width:90%;text-align:center;box-shadow:0 4px 20px #0002}
+@media(max-width:420px){main{padding:12px 10px 80px}.panel{padding:13px}.product{gap:9px}.thumb{width:58px;height:58px}.pay{font-size:13px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div><div class="brand">Мой магазин</div><div class="sub">Продажи и касса</div></div><div style="font-size:12px;color:#e3d8c7">Новая продажа</div></div></header>
+<main>
+<section class="panel">
+<h2>Выбрать товар</h2>
+<input id="search" class="search" type="search" placeholder="Поиск по названию или артикулу">
+<div id="products"><div class="empty">Загрузка каталога…</div></div>
+</section>
+<section class="panel">
+<h2>Корзина</h2>
+<div id="cart"><div class="empty">Добавьте товары из каталога</div></div>
+<div class="total"><span>Итого</span><span class="amount" id="total">0 ₽</span></div>
+<div class="muted" style="margin-top:12px">Способ оплаты</div>
+<div class="paygrid">
+<button class="pay active" data-pay="Наличные">Наличные</button>
+<button class="pay" data-pay="Карта">Карта</button>
+<button class="pay" data-pay="Перевод">Перевод</button>
+</div>
+<button id="checkout" class="primary" disabled>Оформить продажу</button>
+<div class="notice">После подтверждения остаток выбранного цвета и размера будет уменьшен. Продажа сохранится в журнале этого устройства.</div>
+</section>
+<section class="panel">
+<h2>Последние продажи</h2>
+<div id="recent" class="muted">Пока продаж нет.</div>
+</section>
+</main>
+<div id="toast" class="toast hidden"></div>
+<script>
+const PRODUCTS_KEY='myStoreProducts', SALES_KEY='myStoreSales';
+let products=[], cart=[], payment='Наличные';
+const $=id=>document.getElementById(id);
+const money=n=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0}).format(Number(n)||0)+' ₽';
+const safe=(v)=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function read(key){try{return JSON.parse(localStorage.getItem(key)||'[]')}catch(e){return []}}
+function getPrice(p){return Number(p.price??p.retailPrice??p.salePrice??0)||0}
+function getVariants(p){
+ if(Array.isArray(p.variants)&&p.variants.length)return p.variants.map(v=>({color:v.color||v.name||'Без цвета',sizes:v.sizes||v.stock||{}}));
+ if(p.color||p.sizes)return [{color:p.color||'Без цвета',sizes:p.sizes||{}}];
+ return [];
+}
+function sizeEntries(v){const s=v.sizes||{};if(Array.isArray(s))return s.map(x=>[x.size??x.name,Number(x.quantity??x.qty??x.stock??0)]);return Object.entries(s).map(([k,val])=>[k,Number(typeof val==='object'?(val.quantity??val.qty??val.stock??0):val)||0])}
+function stockTotal(p){return getVariants(p).reduce((a,v)=>a+sizeEntries(v).reduce((b,x)=>b+x[1],0),0)}
+function photo(p){return (p.photos&&p.photos[0])||p.photo||p.image||''}
+function renderProducts(){
+ const q=$('search').value.trim().toLowerCase();
+ const found=products.filter(p=>`${p.name||p.title||''} ${p.article||p.sku||''}`.toLowerCase().includes(q));
+ $('products').innerHTML=found.length?found.map((p,i)=>{
+ const idx=products.indexOf(p),img=photo(p);
+ return `<div class="product"><img class="thumb" src="${img||''}" onerror="this.style.display='none'" alt=""><div class="pinfo"><div class="pname">${safe(p.name||p.title||'Без названия')}</div><div class="small">${safe(p.article||p.sku||'Без артикула')} · Остаток: ${stockTotal(p)}</div><div class="price">${money(getPrice(p))}</div></div><button class="add" onclick="chooseProduct(${idx})">Выбрать</button></div>`;
+ }).join(''):'<div class="empty">Товары не найдены. Проверьте каталог.</div>';
+}
+function chooseProduct(index){
+ const p=products[index],vars=getVariants(p);
+ if(!vars.length){toast('У товара не указаны цвета и размеры. Сначала заполните карточку товара.');return}
+ let html=`<div style="font-weight:700;margin-bottom:10px">${safe(p.name||p.title||'Товар')}</div><div class="filters"><div><div class="small">Цвет</div><select id="pickColor">${vars.map((v,i)=>`<option value="${i}">${safe(v.color)}</option>`).join('')}</select></div><div><div class="small">Размер</div><select id="pickSize"></select></div></div><div id="pickStock" class="small" style="margin:9px 0"></div><button class="primary" id="addLine" style="padding:11px">Добавить в чек · ${money(getPrice(p))}</button>`;
+ const pop=document.createElement('div');pop.className='panel';pop.style.position='fixed';pop.style.left='12px';pop.style.right='12px';pop.style.bottom='16px';pop.style.zIndex='8';pop.style.boxShadow='0 8px 40px #0003';pop.innerHTML=html+'<button id="cancelPick" style="margin-top:8px;width:100%;padding:10px;border:0;background:transparent;color:#777">Отмена</button>';document.body.appendChild(pop);
+ const color=pop.querySelector('#pickColor'),size=pop.querySelector('#pickSize'),stock=pop.querySelector('#pickStock');
+ function update(){const v=vars[Number(color.value)],entries=sizeEntries(v).filter(x=>x[1]>0);size.innerHTML=entries.length?entries.map(x=>`<option value="${safe(x[0])}">${safe(x[0])}</option>`).join(''):'<option value="">Нет в наличии</option>';stock.textContent=entries.length?`Доступно: ${entries[0][1]} шт. для выбранного размера`:'В этом цвете нет доступных размеров';pop.querySelector('#addLine').disabled=!entries.length;}
+ color.addEventListener('change',update);update();
+ pop.querySelector('#cancelPick').onclick=()=>pop.remove();
+ pop.querySelector('#addLine').onclick=()=>{
+ const vi=Number(color.value),v=vars[vi],sz=size.value,entry=sizeEntries(v).find(x=>String(x[0])===String(sz)),available=entry?entry[1]:0;
+ const existing=cart.find(x=>x.productId===String(p.id)&&x.colorIndex===vi&&String(x.size)===String(sz));
+ const already=existing?existing.qty:0;
+ if(already>=available){toast('В корзине уже всё доступное количество.');return}
+ if(existing)existing.qty++;else cart.push({productId:String(p.id),productIndex:index,name:p.name||p.title||'Товар',color:v.color,colorIndex:vi,size:sz,qty:1,price:getPrice(p)});
+ pop.remove();renderCart();
+ }; 
+}
+function renderCart(){
+ if(!cart.length)$('cart').innerHTML='<div class="empty">Добавьте товары из каталога</div>';
+ else $('cart').innerHTML=cart.map((x,i)=>`<div class="cartrow"><div><div class="carttitle">${safe(x.name)}</div><div class="cartmeta">${safe(x.color)} · ${safe(x.size)} · ${money(x.price)} / шт.</div></div><input class="qty" type="number" min="1" value="${x.qty}" onchange="changeQty(${i},this.value)"><button class="remove" onclick="removeLine(${i})">×</button></div>`).join('');
+ $('total').textContent=money(cart.reduce((s,x)=>s+x.qty*x.price,0));$('checkout').disabled=!cart.length;
+}
+function changeQty(i,val){const q=Math.max(1,Math.floor(Number(val)||1));cart[i].qty=q;renderCart()}
+function removeLine(i){cart.splice(i,1);renderCart()}
+function toast(t){$('toast').textContent=t;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),2600)}
+function updateStock(p,variantIndex,size,delta){
+ const vars=getVariants(p),v=vars[variantIndex];if(!v)throw new Error('Не найден выбранный вариант товара');
+ let s=v.sizes||{};
+ if(Array.isArray(s)){const item=s.find(x=>String(x.size??x.name)===String(size));if(!item)throw new Error('Не найден размер '+size);const key='quantity'in item?'quantity':('qty'in item?'qty':'stock');item[key]=Math.max(0,(Number(item[key])||0)+delta);}
+ else {const current=s[size];if(typeof current==='object'&&current!==null){const key='quantity'in current?'quantity':('qty'in current?'qty':'stock');current[key]=Math.max(0,(Number(current[key])||0)+delta);}else{s[size]=Math.max(0,(Number(current)||0)+delta);}}
+ if(Array.isArray(p.variants)&&p.variants[variantIndex])p.variants[variantIndex].sizes=s;
+ else if(variantIndex===0){p.sizes=s;}
+}
+function checkout(){
+ if(!cart.length)return;
+ const latest=read(PRODUCTS_KEY);
+ // Перечитываем остатки перед проведением, чтобы не продать больше доступного.
+ for(const line of cart){
+  const p=latest.find(x=>String(x.id)===line.productId);if(!p){toast('Один из товаров больше не найден. Обновите каталог.');return}
+  const v=getVariants(p)[line.colorIndex],e=v&&sizeEntries(v).find(x=>String(x[0])===String(line.size));
+  if(!e||e[1]<line.qty){toast(`Недостаточно остатка: ${line.name}, ${line.color}, ${line.size}. Доступно: ${e?e[1]:0}`);return}
+ }
+ try{
+  for(const line of cart){const p=latest.find(x=>String(x.id)===line.productId);updateStock(p,line.colorIndex,line.size,-line.qty);}
+  const total=cart.reduce((s,x)=>s+x.qty*x.price,0);
+  const sales=read(SALES_KEY),sale={id:'sale-'+Date.now(),date:new Date().toISOString(),payment,total,items:cart.map(x=>({...x})),status:'Проведена'};
+  localStorage.setItem(PRODUCTS_KEY,JSON.stringify(latest));sales.unshift(sale);localStorage.setItem(SALES_KEY,JSON.stringify(sales));
+  products=latest;cart=[];renderProducts();renderCart();renderRecent();toast('Продажа оформлена. Остатки обновлены.');
+ }catch(e){toast('Не удалось сохранить продажу: '+e.message)}
+}
+function renderRecent(){const sales=read(SALES_KEY).slice(0,5);$('recent').innerHTML=sales.length?sales.map(s=>`<div style="padding:9px 0;border-bottom:1px solid var(--line)"><b>${money(s.total)}</b> · ${safe(s.payment)}<div class="small">${new Date(s.date).toLocaleString('ru-RU')} · ${s.items?.length||0} поз.</div></div>`).join(''):'Пока продаж нет.'}
+document.querySelectorAll('.pay').forEach(b=>b.addEventListener('click',()=>{payment=b.dataset.pay;document.querySelectorAll('.pay').forEach(x=>x.classList.toggle('active',x===b));}));
+$('search').addEventListener('input',renderProducts);$('checkout').addEventListener('click',checkout);
+products=read(PRODUCTS_KEY);renderProducts();renderCart();renderRecent();
+</script>
+</body>
+</html>
