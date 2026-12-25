@@ -3,192 +3,132 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#292b2d">
 <title>Мой магазин</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f5f2ed;color:#292b2d;font-family:Arial,sans-serif}
-header{background:#292b2d;color:white;padding:22px 18px}
-header h1{margin:0;font-size:25px}
-header p{margin:7px 0 0;color:#d4c6b2;font-size:13px}
-main{padding:18px;max-width:760px;margin:auto}
-h2{font-size:20px;margin:10px 0 16px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.stat,.item,.product{background:white;border-radius:14px;padding:16px;box-shadow:0 2px 9px #00000008}
-.stat small,.item small,.product small{display:block;color:#777;margin-top:7px}
-.stat strong{font-size:23px}
-.section{margin-top:25px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.item{color:#292b2d;text-decoration:none;display:block;min-height:110px}
-.icon{font-size:25px;margin-bottom:12px;color:#a17d52}
-.item b{font-size:15px}
-.products{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.product{padding:12px;min-width:0}
-.photo{height:125px;background:#eee9e1;border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:42px;margin-bottom:12px}
-.photo img{width:100%;height:100%;object-fit:cover}
-.price{font-weight:bold;font-size:18px;margin-top:9px}
-nav{display:flex;gap:8px;margin:18px 0;flex-wrap:wrap}
-nav button,.back{border:0;background:#e6dfd5;padding:11px 14px;border-radius:20px;color:#292b2d}
-nav button.active{background:#292b2d;color:white}
-input{width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;font-size:15px;margin-bottom:12px}
-.back{margin-bottom:15px}
-.empty{grid-column:1/-1;color:#777;background:white;padding:20px;border-radius:12px;text-align:center}
+*{box-sizing:border-box}body{margin:0;background:#f5f2ed;color:#292b2d;font-family:Arial,sans-serif}
+header{background:#292b2d;color:white;padding:22px 18px}header h1{margin:0;font-size:25px}header p{margin:7px 0 0;color:#d4c6b2;font-size:13px}
+main{padding:18px;max-width:850px;margin:auto}h2{font-size:20px;margin:10px 0 16px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat,.item,.product,.detail{background:white;border-radius:14px;padding:15px;box-shadow:0 2px 9px #00000008}
+.stat small,.item small,.product small{display:block;color:#777;margin-top:7px}.stat strong{font-size:23px}.section{margin-top:25px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.item{color:#292b2d;text-decoration:none;display:block;min-height:108px}
+.icon{font-size:25px;margin-bottom:12px;color:#a17d52}.item b{font-size:15px}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:15px 0}.toolbar input{flex:1;min-width:190px;margin:0}
+input,select{padding:12px;border:1px solid #ddd;border-radius:10px;font-size:15px;background:white}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}button{border:0;border-radius:10px;padding:11px 14px;font-size:14px;cursor:pointer;background:#e6dfd5;color:#292b2d}
+nav button{border-radius:20px}nav button.active,.primary{background:#292b2d;color:white}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.product{padding:11px;min-width:0;cursor:pointer}.photo{height:135px;background:#eee9e1;border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:42px;margin-bottom:11px}
+.photo img{width:100%;height:100%;object-fit:cover}.product b{font-size:14px;line-height:1.35;display:block}.price{font-weight:bold;font-size:18px;margin-top:9px}
+.pill{display:inline-block;background:#f0ebe4;border-radius:20px;padding:5px 8px;font-size:11px;color:#6d5a45;margin-top:8px}
+.empty{grid-column:1/-1;color:#777;background:white;padding:22px;border-radius:12px;text-align:center}
+.back{margin:0 0 14px}.detail{padding:17px}.detail-photo{display:flex;gap:8px;overflow:auto;margin:12px 0}.detail-photo img{width:150px;height:150px;object-fit:cover;border-radius:10px}
+.variant-detail{border-top:1px solid #eee6dc;padding:12px 0}.variant-detail strong{display:block;margin-bottom:7px}
+.size-list{display:flex;gap:7px;flex-wrap:wrap}.size-chip{background:#f2eee8;border-radius:8px;padding:7px 9px;font-size:12px}
+.detail-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.primary{background:#292b2d;color:white}.secondary{background:#eee8df}
+.note{font-size:12px;color:#888;line-height:1.5;margin-top:18px}
+@media(min-width:650px){.products{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
-<header>
-<h1>Мой магазин</h1>
-<p>Мужская одежда · Панель управления</p>
-</header>
-
+<header><h1>Мой магазин</h1><p>Мужская одежда · Панель управления</p></header>
 <main>
 <section id="home">
 <h2>Добро пожаловать!</h2>
 <div class="stats">
-<div class="stat"><small>Выручка сегодня</small><strong>18 500 ₽</strong></div>
-<div class="stat"><small>Количество чеков</small><strong>7</strong></div>
-<div class="stat"><small>Товаров на складе</small><strong id="totalStock">248</strong></div>
-<div class="stat"><small>Моделей к пополнению</small><strong>6</strong></div>
+<div class="stat"><small>Выручка сегодня</small><strong>—</strong><small>Подключим после запуска кассы</small></div>
+<div class="stat"><small>Количество чеков</small><strong>—</strong><small>Подключим после запуска кассы</small></div>
+<div class="stat"><small>Товаров на складе</small><strong id="totalStock">0</strong><small>Условный и сохранённый остаток</small></div>
+<div class="stat"><small>Моделей в каталоге</small><strong id="modelCount">0</strong><small>Сохранённые модели</small></div>
 </div>
-
-<div class="section">
-<h2>Разделы магазина</h2>
-<div class="grid">
-<a class="item" href="#" onclick="showCatalog();return false"><div class="icon">▦</div><b>Каталог товаров</b><small>Все модели и остатки</small></a>
+<div class="section"><h2>Разделы магазина</h2><div class="grid">
+<a class="item" href="#" onclick="showCatalog();return false"><div class="icon">▦</div><b>Каталог товаров</b><small>Модели, цвета и размеры</small></a>
 <a class="item" href="add.html"><div class="icon">＋</div><b>Добавить товар</b><small>Фото и заполнение</small></a>
-<a class="item" href="#" onclick="comingSoon()"><div class="icon">▤</div><b>Поступления</b><small>Приёмка и склад</small></a>
-<a class="item" href="#" onclick="comingSoon()"><div class="icon">₽</div><b>Продажи и касса</b><small>Оформление продаж</small></a>
-<a class="item" href="#" onclick="comingSoon()"><div class="icon">◷</div><b>Смены и зарплата</b><small>Учёт работы продавцов</small></a>
-<a class="item" href="#" onclick="comingSoon()"><div class="icon">♙</div><b>Сотрудники</b><small>Права и доступ</small></a>
-<a class="item" href="#" onclick="comingSoon()"><div class="icon">▣</div><b>Внутренний чат</b><small>Общение и поручения</small></a>
-<a class="item" href="#" onclick="comingSoon()"><div class="icon">▥</div><b>Аналитика</b><small>Отчёты и показатели</small></a>
-<a class="item" href="#" onclick="comingSoon()"><div class="icon">♡</div><b>Клиенты</b><small>Покупатели и предпочтения</small></a>
-</div>
-</div>
+<a class="item" href="#" onclick="comingSoon();return false"><div class="icon">▤</div><b>Поступления</b><small>Приёмка и склад</small></a>
+<a class="item" href="#" onclick="comingSoon();return false"><div class="icon">₽</div><b>Продажи и касса</b><small>Оформление продаж</small></a>
+<a class="item" href="#" onclick="comingSoon();return false"><div class="icon">◷</div><b>Смены и зарплата</b><small>Учёт работы продавцов</small></a>
+<a class="item" href="#" onclick="comingSoon();return false"><div class="icon">♙</div><b>Сотрудники</b><small>Права и доступ</small></a>
+<a class="item" href="#" onclick="comingSoon();return false"><div class="icon">▣</div><b>Внутренний чат</b><small>Общение и поручения</small></a>
+<a class="item" href="#" onclick="comingSoon();return false"><div class="icon">▥</div><b>Аналитика</b><small>Отчёты и показатели</small></a>
+<a class="item" href="#" onclick="comingSoon();return false"><div class="icon">♡</div><b>Клиенты</b><small>Покупатели и предпочтения</small></a>
+</div></div>
+<p class="note">Это рабочий прототип. Пока данные хранятся только в браузере данного устройства; показатели кассы и финансовые отчёты ещё не подключены.</p>
 </section>
 
 <section id="catalog" style="display:none">
-<h2>Каталог товаров</h2>
-<button class="back" onclick="showHome()">← На главную</button>
-<nav>
-<button class="active" onclick="filterProducts('Все',this)">Все</button>
-<button onclick="filterProducts('Трикотаж',this)">Трикотаж</button>
-<button onclick="filterProducts('Футболки',this)">Футболки</button>
-<button onclick="filterProducts('Спортивные костюмы',this)">Спорт</button>
-<button onclick="filterProducts('Другое',this)">Другое</button>
-</nav>
-<input id="search" placeholder="Поиск по названию или артикулу" oninput="renderProducts()">
+<h2>Каталог товаров</h2><button class="back" onclick="showHome()">← На главную</button>
+<div class="toolbar"><input id="search" placeholder="Поиск по названию, артикулу или бренду" oninput="renderProducts()"><a href="add.html" style="text-decoration:none"><button class="primary">＋ Добавить</button></a></div>
+<nav id="filters"></nav>
 <div class="products" id="products"></div>
 </section>
+
+<section id="productDetail" style="display:none">
+<button class="back" onclick="showCatalog()">← Назад в каталог</button>
+<div class="detail" id="detailContent"></div>
+</section>
 </main>
-
 <script>
-const demoProducts=[
-{name:'Свитер классический',article:'TR-001',category:'Трикотаж',price:3900,stock:12,emoji:'🧥'},
-{name:'Спортивный костюм',article:'SP-002',category:'Спортивные костюмы',price:5900,stock:8,emoji:'👕'},
-{name:'Футболка базовая',article:'FT-003',category:'Футболки',price:1500,stock:25,emoji:'👕'},
-{name:'Кардиган мужской',article:'TR-004',category:'Трикотаж',price:4500,stock:7,emoji:'🧶'},
-{name:'Спортивные брюки',article:'SP-005',category:'Спортивные костюмы',price:2900,stock:14,emoji:'👖'},
-{name:'Футболка поло',article:'FT-006',category:'Футболки',price:2200,stock:10,emoji:'👔'}
-];
-
+const KEY='myStoreProducts',SIZES=['S','M','L','XL','XXL','3XL'];
 let currentCategory='Все';
-
-function getSavedProducts(){
-try{
-return JSON.parse(localStorage.getItem('myStoreProducts')||'[]');
-}catch(e){
-return [];
+function readProducts(){try{const a=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(a)?a:[]}catch(e){return []}}
+function saveProducts(a){localStorage.setItem(KEY,JSON.stringify(a))}
+function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function normalizeProduct(p){
+ if(Array.isArray(p.variants)&&p.variants.length)return p;
+ const sizes=p.sizes||{};
+ return {...p,variants:[{color:p.color||'Основной цвет',sizes:Object.fromEntries(SIZES.map(s=>[s,Math.max(0,Number(sizes[s])||0)]))}]};
 }
+function getProducts(){const a=readProducts().map(normalizeProduct);try{saveProducts(a)}catch(e){}return a}
+function totalFor(p){return (p.variants||[]).reduce((sum,v)=>sum+SIZES.reduce((n,s)=>n+(Number(v.sizes?.[s])||0),0),0)}
+function updateStats(){const ps=getProducts();document.getElementById('totalStock').textContent=ps.reduce((n,p)=>n+totalFor(p),0);document.getElementById('modelCount').textContent=ps.length}
+function showCatalog(){document.getElementById('home').style.display='none';document.getElementById('productDetail').style.display='none';document.getElementById('catalog').style.display='block';buildFilters();renderProducts()}
+function showHome(){document.getElementById('catalog').style.display='none';document.getElementById('productDetail').style.display='none';document.getElementById('home').style.display='block';updateStats()}
+function comingSoon(){alert('Этот раздел будет подключён следующим этапом.')}
+function buildFilters(){
+ const cats=['Все',...new Set(getProducts().map(p=>p.category).filter(Boolean))];const root=document.getElementById('filters');root.innerHTML='';
+ if(!cats.includes(currentCategory))currentCategory='Все';
+ cats.forEach(cat=>{const b=document.createElement('button');b.textContent=cat;b.className=cat===currentCategory?'active':'';b.onclick=()=>{currentCategory=cat;buildFilters();renderProducts()};root.appendChild(b)});
 }
-
-function getAllProducts(){
-return [...demoProducts,...getSavedProducts()];
-}
-
-function showCatalog(){
-document.getElementById('home').style.display='none';
-document.getElementById('catalog').style.display='block';
-renderProducts();
-}
-
-function showHome(){
-document.getElementById('catalog').style.display='none';
-document.getElementById('home').style.display='block';
-}
-
-function comingSoon(){
-alert('Этот раздел будет подключён следующим этапом.');
-}
-
-function filterProducts(category,button){
-currentCategory=category;
-document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-button.classList.add('active');
-renderProducts();
-}
-
 function renderProducts(){
-const container=document.getElementById('products');
-const query=document.getElementById('search').value.toLowerCase();
-const all=getAllProducts();
-
-const filtered=all.filter(p=>{
-const matchesCategory=currentCategory==='Все'||p.category===currentCategory;
-const matchesSearch=(p.name+' '+(p.article||'')).toLowerCase().includes(query);
-return matchesCategory&&matchesSearch;
-});
-
-container.innerHTML='';
-
-if(filtered.length===0){
-container.innerHTML='<div class="empty">Товары не найдены.</div>';
-return;
+ const root=document.getElementById('products'),q=document.getElementById('search').value.toLowerCase();root.innerHTML='';
+ const ps=getProducts().filter(p=>(currentCategory==='Все'||p.category===currentCategory)&&[p.name,p.article,p.brand,p.category].join(' ').toLowerCase().includes(q));
+ if(!ps.length){root.innerHTML='<div class="empty">Товаров пока нет. Добавь первую модель или измени поиск.</div>';return}
+ ps.forEach(p=>{
+ const card=document.createElement('div');card.className='product';card.onclick=()=>showDetail(p.id);
+ const photo=document.createElement('div');photo.className='photo';
+ if(p.photos?.length){const img=document.createElement('img');img.src=p.photos[0];photo.appendChild(img)}else photo.textContent='👕';
+ const title=document.createElement('b');title.textContent=p.name||'Без названия';
+ const article=document.createElement('small');article.textContent='Артикул: '+(p.article||'—');
+ const price=document.createElement('div');price.className='price';price.textContent=(Number(p.price)||0).toLocaleString('ru-RU')+' ₽';
+ const info=document.createElement('small');info.textContent=(p.variants?.length||0)+' цвета · Остаток: '+totalFor(p)+' шт.';
+ const cat=document.createElement('span');cat.className='pill';cat.textContent=p.category||'Без категории';
+ card.append(photo,title,article,price,info,cat);root.appendChild(card);
+ });
 }
-
-filtered.forEach(p=>{
-const stock=p.stock!==undefined?p.stock:Object.values(p.sizes||{}).reduce((a,b)=>a+(Number(b)||0),0);
-const card=document.createElement('div');
-card.className='product';
-
-const photo=document.createElement('div');
-photo.className='photo';
-
-if(p.photos&&p.photos.length){
-const img=document.createElement('img');
-img.src=p.photos[0];
-photo.appendChild(img);
-}else{
-photo.textContent=p.emoji||'👕';
+function showDetail(id){
+ const p=getProducts().find(x=>String(x.id)===String(id));if(!p)return;
+ document.getElementById('home').style.display='none';document.getElementById('catalog').style.display='none';document.getElementById('productDetail').style.display='block';
+ const root=document.getElementById('detailContent');root.innerHTML='';
+ const title=document.createElement('h2');title.textContent=p.name;root.appendChild(title);
+ const meta=document.createElement('p');meta.className='note';meta.textContent=[p.category,p.brand,p.article?'Артикул: '+p.article:''].filter(Boolean).join(' · ');root.appendChild(meta);
+ const price=document.createElement('div');price.className='price';price.textContent=(Number(p.price)||0).toLocaleString('ru-RU')+' ₽';root.appendChild(price);
+ if(p.photos?.length){const gallery=document.createElement('div');gallery.className='detail-photo';p.photos.forEach(src=>{const img=document.createElement('img');img.src=src;gallery.appendChild(img)});root.appendChild(gallery)}
+ const stock=document.createElement('p');stock.textContent='Общий остаток: '+totalFor(p)+' шт.';root.appendChild(stock);
+ (p.variants||[]).forEach(v=>{
+ const block=document.createElement('div');block.className='variant-detail';
+ const name=document.createElement('strong');name.textContent=v.color||'Цвет не указан';block.appendChild(name);
+ const sizes=document.createElement('div');sizes.className='size-list';
+ SIZES.forEach(s=>{const n=Number(v.sizes?.[s])||0;if(n>0){const chip=document.createElement('span');chip.className='size-chip';chip.textContent=s+': '+n+' шт.';sizes.appendChild(chip)}});
+ if(!sizes.children.length)sizes.textContent='Нет остатков';block.appendChild(sizes);root.appendChild(block);
+ });
+ const actions=document.createElement('div');actions.className='detail-actions';
+ const edit=document.createElement('button');edit.className='primary';edit.textContent='Редактировать';edit.onclick=()=>location.href='add.html?id='+encodeURIComponent(p.id);
+ const del=document.createElement('button');del.className='secondary';del.textContent='Удалить товар';del.onclick=()=>deleteProduct(p.id);
+ actions.append(edit,del);root.appendChild(actions);
 }
-
-const title=document.createElement('b');
-title.textContent=p.name;
-
-const article=document.createElement('small');
-article.textContent='Артикул: '+(p.article||'—');
-
-const price=document.createElement('div');
-price.className='price';
-price.textContent=Number(p.price).toLocaleString('ru-RU')+' ₽';
-
-const amount=document.createElement('small');
-amount.textContent='Остаток: '+stock+' шт.';
-
-card.append(photo,title,article,price,amount);
-container.appendChild(card);
-});
-}
-
-function updateStock(){
-const saved=getSavedProducts();
-const savedCount=saved.reduce((sum,p)=>{
-return sum+Object.values(p.sizes||{}).reduce((a,b)=>a+(Number(b)||0),0);
-},0);
-const demoCount=demoProducts.reduce((sum,p)=>sum+p.stock,0);
-document.getElementById('totalStock').textContent=demoCount+savedCount;
-}
-
-updateStock();
+function deleteProduct(id){if(!confirm('Удалить эту модель из каталога?'))return;saveProducts(getProducts().filter(p=>String(p.id)!==String(id)));updateStats();showCatalog()}
+document.getElementById('search').addEventListener('input',renderProducts);
+updateStats();
 </script>
 </body>
 </html>
