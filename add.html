@@ -3,160 +3,125 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#292b2d">
 <title>Добавить товар — Мой магазин</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f5f2ed;color:#292b2d;font-family:Arial,sans-serif}
-header{background:#292b2d;color:white;padding:20px}
-header h1{margin:0;font-size:23px}
-header p{color:#d4c6b2;font-size:13px;margin:7px 0 0}
-main{max-width:650px;margin:auto;padding:18px}
-.back{display:inline-block;color:#806344;text-decoration:none;margin-bottom:18px}
-.card{background:white;border-radius:15px;padding:17px;margin-bottom:15px}
-h2{font-size:17px;margin:0 0 15px}
-label{display:block;font-size:13px;margin:13px 0 6px;color:#555}
-input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:9px;font-size:15px;background:white}
-.photos{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.photos img{width:85px;height:85px;object-fit:cover;border-radius:9px}
-.sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.size label{margin:0 0 5px}
-button{border:0;border-radius:10px;padding:14px;font-size:15px;cursor:pointer}
-.save{width:100%;background:#292b2d;color:white;margin-top:8px}
-.note{font-size:12px;color:#777;line-height:1.5}
+*{box-sizing:border-box}body{margin:0;background:#f5f2ed;color:#292b2d;font-family:Arial,sans-serif}
+header{background:#292b2d;color:#fff;padding:20px 18px}header h1{margin:0;font-size:23px}header p{margin:7px 0 0;color:#d4c6b2;font-size:13px}
+main{max-width:720px;margin:auto;padding:16px}.back{display:inline-block;color:#806344;text-decoration:none;margin:4px 0 16px}
+.card{background:#fff;border-radius:15px;padding:17px;margin-bottom:14px;box-shadow:0 2px 9px #00000008}
+h2{font-size:17px;margin:0 0 13px}label{display:block;font-size:13px;color:#555;margin:12px 0 6px}
+input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:9px;font-size:15px;background:#fff;color:#292b2d}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hint{font-size:12px;color:#777;line-height:1.5}
+.photos{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.photos img{width:78px;height:78px;object-fit:cover;border-radius:9px}
+.variant{border:1px solid #e8e1d8;border-radius:12px;padding:13px;margin:12px 0}.variant-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.variant-head strong{font-size:14px}.sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.size label{margin:0 0 5px}
+button{border:0;border-radius:10px;padding:12px 14px;font-size:14px;cursor:pointer}
+.secondary{background:#eee8df;color:#292b2d}.danger{background:#f8e9e6;color:#9b4035}.primary{background:#292b2d;color:#fff;width:100%;padding:15px;font-size:16px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+@media(max-width:420px){.row{grid-template-columns:1fr 1fr}.sizes{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
-<header>
-<h1>Мой магазин</h1>
-<p>Добавление новой модели</p>
-</header>
+<header><h1>Мой магазин</h1><p id="pageSubtitle">Добавление новой модели</p></header>
 <main>
-<a class="back" href="index.html">← Вернуться в магазин</a>
-
-<div class="card">
-<h2>Фотографии товара</h2>
-<label>Сделать фотографии камерой</label>
-<input id="camera" type="file" accept="image/*" capture="environment">
-<label>Или выбрать фотографии из галереи</label>
-<input id="gallery" type="file" accept="image/*" multiple>
-<div class="photos" id="photos"></div>
-<p class="note">Выбранные фотографии сохраняются вместе с товаром в памяти браузера.</p>
-</div>
-
+<a class="back" href="index.html">← Вернуться в каталог</a>
 <div class="card">
 <h2>Основная информация</h2>
-<label>Название товара *</label>
-<input id="name" placeholder="Например, свитер мужской">
-<label>Категория *</label>
-<select id="category">
-<option value="">Выберите категорию</option>
-<option>Трикотаж</option>
-<option>Спортивные костюмы</option>
-<option>Футболки</option>
-<option>Брюки</option>
-<option>Верхняя одежда</option>
-<option>Другое</option>
-</select>
-<label>Бренд</label>
-<input id="brand" placeholder="Название бренда">
-<label>Артикул</label>
-<input id="article" placeholder="Например, TR-007">
-<label>Цвет</label>
-<input id="color" placeholder="Например, чёрный">
+<label>Название модели *</label><input id="name" placeholder="Например, свитер мужской">
+<div class="row">
+<div><label>Категория *</label><select id="category"><option value="">Выберите</option><option>Трикотаж</option><option>Спортивные костюмы</option><option>Футболки</option><option>Брюки</option><option>Верхняя одежда</option><option>Другое</option></select></div>
+<div><label>Бренд</label><input id="brand" placeholder="Бренд"></div>
+</div>
+<div class="row">
+<div><label>Артикул</label><input id="article" placeholder="Например, TR-007"></div>
+<div><label>Розничная цена, ₽ *</label><input id="price" type="number" min="0" step="1" placeholder="3900"></div>
+</div>
+<label>Закупочная цена, ₽ (видна только владельцу в будущей версии)</label><input id="purchase" type="number" min="0" step="1" placeholder="2000">
+<label>Фотографии модели</label><input id="photosInput" type="file" accept="image/*" multiple>
+<div class="photos" id="photosPreview"></div>
+<p class="hint">Фотографии сохраняются в браузере этого устройства. Для тестирования выбирай несколько небольших снимков.</p>
 </div>
 
 <div class="card">
-<h2>Цены</h2>
-<label>Розничная цена, ₽ *</label>
-<input id="price" type="number" min="0" placeholder="3900">
-<label>Закупочная цена, ₽</label>
-<input id="purchase" type="number" min="0" placeholder="2000">
+<div class="variant-head"><h2 style="margin:0">Цвета и остатки</h2><button class="secondary" type="button" onclick="addVariant()">＋ Добавить цвет</button></div>
+<p class="hint">Для каждого цвета укажи отдельное количество по размерам. Один цвет — один блок.</p>
+<div id="variants"></div>
 </div>
-
-<div class="card">
-<h2>Количество по размерам</h2>
-<div class="sizes">
-<div class="size"><label>S</label><input id="s" type="number" min="0" value="0"></div>
-<div class="size"><label>M</label><input id="m" type="number" min="0" value="0"></div>
-<div class="size"><label>L</label><input id="l" type="number" min="0" value="0"></div>
-<div class="size"><label>XL</label><input id="xl" type="number" min="0" value="0"></div>
-<div class="size"><label>XXL</label><input id="xxl" type="number" min="0" value="0"></div>
-<div class="size"><label>3XL</label><input id="xxxl" type="number" min="0" value="0"></div>
-</div>
-</div>
-
-<button class="save" onclick="saveProduct()">Сохранить товар</button>
-<p class="note">Пока данные хранятся только в этом браузере на этом телефоне. Общая синхронизация между устройствами будет подключена позднее.</p>
+<button class="primary" type="button" onclick="saveProduct()">Сохранить товар</button>
+<p class="hint" id="storageNote">Данные пока хранятся в браузере этого устройства. Синхронизация между телефонами будет подключена отдельно.</p>
 </main>
-
 <script>
+const KEY='myStoreProducts';
 let photos=[];
-
-function readFiles(files){
-Array.from(files).forEach(file=>{
-if(!file.type.startsWith('image/'))return;
-const reader=new FileReader();
-reader.onload=()=>{
-photos.push(reader.result);
+let variants=[];
+let editingId=null;
+const sizeNames=['S','M','L','XL','XXL','3XL'];
+function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function readProducts(){try{const x=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(x)?x:[]}catch(e){return []}}
+function writeProducts(items){localStorage.setItem(KEY,JSON.stringify(items))}
+function newVariant(color=''){return {id:'v'+Date.now()+Math.random().toString(16).slice(2),color,sizes:{S:0,M:0,L:0,XL:0,XXL:0,'3XL':0}}}
+function addVariant(color=''){variants.push(newVariant(color));renderVariants()}
+function removeVariant(id){if(variants.length===1){alert('У товара должен остаться хотя бы один цветовой вариант.');return}variants=variants.filter(v=>v.id!==id);renderVariants()}
+function renderVariants(){
+const root=document.getElementById('variants');root.innerHTML='';
+variants.forEach((v,index)=>{
+const box=document.createElement('div');box.className='variant';
+box.innerHTML=`<div class="variant-head"><strong>Цвет ${index+1}</strong><button class="danger" type="button" data-remove="${v.id}">Удалить цвет</button></div><label>Название цвета</label><input data-color="${v.id}" value="${escapeHtml(v.color)}" placeholder="Например, чёрный"><div class="sizes">${sizeNames.map(s=>`<div class="size"><label>${s}</label><input type="number" min="0" step="1" data-size="${v.id}" data-name="${s}" value="${Number(v.sizes[s])||0}"></div>`).join('')}</div>`;
+root.appendChild(box);
+});
+root.querySelectorAll('[data-remove]').forEach(b=>b.addEventListener('click',()=>removeVariant(b.dataset.remove)));
+root.querySelectorAll('[data-color]').forEach(i=>i.addEventListener('input',()=>{const v=variants.find(x=>x.id===i.dataset.color);if(v)v.color=i.value}));
+root.querySelectorAll('[data-size]').forEach(i=>i.addEventListener('input',()=>{const v=variants.find(x=>x.id===i.dataset.size);if(v)v.sizes[i.dataset.name]=Math.max(0,Number(i.value)||0)}));
+}
+document.getElementById('photosInput').addEventListener('change',async e=>{
+const files=Array.from(e.target.files||[]);const max=8;
+for(const file of files.slice(0,max-photos.length)){
+ if(!file.type.startsWith('image/'))continue;
+ try{photos.push(await resizeImage(file));}catch(err){console.warn(err)}
+}
 renderPhotos();
-};
-reader.readAsDataURL(file);
+});
+function resizeImage(file){
+return new Promise((resolve,reject)=>{
+const reader=new FileReader();reader.onerror=reject;reader.onload=()=>{
+const img=new Image();img.onerror=reject;img.onload=()=>{
+const max=1200,scale=Math.min(1,max/Math.max(img.width,img.height));
+const canvas=document.createElement('canvas');canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);
+canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+resolve(canvas.toDataURL('image/jpeg',0.78));
+};img.src=reader.result;
+};reader.readAsDataURL(file);
 });
 }
-
-function renderPhotos(){
-document.getElementById('photos').innerHTML='';
-photos.forEach(src=>{
-const img=document.createElement('img');
-img.src=src;
-document.getElementById('photos').appendChild(img);
-});
+function renderPhotos(){const root=document.getElementById('photosPreview');root.innerHTML='';photos.forEach((src,i)=>{const wrap=document.createElement('div');wrap.style.position='relative';const img=document.createElement('img');img.src=src;const b=document.createElement('button');b.type='button';b.textContent='×';b.className='danger';b.style.cssText='position:absolute;right:2px;top:2px;padding:3px 8px';b.onclick=()=>{photos.splice(i,1);renderPhotos()};wrap.append(img,b);root.appendChild(wrap)})}
+function loadForEdit(id){
+const p=readProducts().find(x=>String(x.id)===String(id));if(!p){alert('Товар не найден.');location.href='index.html';return}
+editingId=p.id;
+document.getElementById('pageSubtitle').textContent='Редактирование товара';
+document.getElementById('name').value=p.name||'';
+document.getElementById('category').value=p.category||'';
+document.getElementById('brand').value=p.brand||'';
+document.getElementById('article').value=p.article||'';
+document.getElementById('price').value=p.price??'';
+document.getElementById('purchase').value=p.purchase??'';
+photos=Array.isArray(p.photos)?[...p.photos]:[];
+if(Array.isArray(p.variants)&&p.variants.length){variants=p.variants.map(v=>({id:'v'+Math.random(),color:v.color||'',sizes:Object.fromEntries(sizeNames.map(s=>[s,Math.max(0,Number(v.sizes?.[s])||0)]))}))}
+else{const oldSizes=p.sizes||{};variants=[newVariant(p.color||'')];sizeNames.forEach(s=>variants[0].sizes[s]=Math.max(0,Number(oldSizes[s])||0))}
+renderVariants();renderPhotos();
 }
-
-document.getElementById('camera').addEventListener('change',e=>readFiles(e.target.files));
-document.getElementById('gallery').addEventListener('change',e=>readFiles(e.target.files));
-
 function saveProduct(){
-const name=document.getElementById('name').value.trim();
-const category=document.getElementById('category').value;
-const price=Number(document.getElementById('price').value);
-
-if(!name||!category||!price||price<0){
-alert('Заполните название, категорию и розничную цену.');
-return;
+const name=document.getElementById('name').value.trim(),category=document.getElementById('category').value,priceRaw=document.getElementById('price').value;
+if(!name||!category||priceRaw===''||Number(priceRaw)<0){alert('Заполни название, категорию и розничную цену.');return}
+const normalized=variants.map(v=>({color:v.color.trim(),sizes:Object.fromEntries(sizeNames.map(s=>[s,Math.max(0,Math.floor(Number(v.sizes[s])||0))]))}));
+if(normalized.some(v=>!v.color)){alert('Укажи название каждого цвета.');return}
+const products=readProducts();
+const product={id:editingId??Date.now(),name,category,brand:document.getElementById('brand').value.trim(),article:document.getElementById('article').value.trim(),price:Number(priceRaw),purchase:Number(document.getElementById('purchase').value)||0,photos,variants:normalized,createdAt:editingId?(products.find(p=>p.id===editingId)?.createdAt||new Date().toISOString()):new Date().toISOString(),updatedAt:new Date().toISOString()};
+const idx=products.findIndex(p=>String(p.id)===String(editingId));
+if(idx>=0)products[idx]=product;else products.push(product);
+try{writeProducts(products);alert(editingId?'Изменения сохранены!':'Товар сохранён!');location.href='index.html'}catch(e){alert('Не удалось сохранить. Возможно, фотографии занимают слишком много места. Удали часть снимков и попробуй снова.')}
 }
-
-const product={
-id:Date.now(),
-name,
-category,
-brand:document.getElementById('brand').value.trim(),
-article:document.getElementById('article').value.trim(),
-color:document.getElementById('color').value.trim(),
-price,
-purchase:Number(document.getElementById('purchase').value)||0,
-sizes:{
-S:Number(document.getElementById('s').value)||0,
-M:Number(document.getElementById('m').value)||0,
-L:Number(document.getElementById('l').value)||0,
-XL:Number(document.getElementById('xl').value)||0,
-XXL:Number(document.getElementById('xxl').value)||0,
-'3XL':Number(document.getElementById('xxxl').value)||0
-},
-photos,
-createdAt:new Date().toISOString()
-};
-
-try{
-const products=JSON.parse(localStorage.getItem('myStoreProducts')||'[]');
-products.push(product);
-localStorage.setItem('myStoreProducts',JSON.stringify(products));
-alert('Товар сохранён!');
-window.location.href='index.html';
-}catch(error){
-alert('Не удалось сохранить данные. Возможно, фотографии слишком большие. Попробуйте выбрать меньше фотографий или уменьшить их размер.');
-}
-}
+const params=new URLSearchParams(location.search);if(params.get('id'))loadForEdit(params.get('id'));else addVariant();
 </script>
 </body>
 </html>
